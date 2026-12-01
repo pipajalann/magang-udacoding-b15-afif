@@ -22,7 +22,7 @@ $pageTitle = $pageTitle ?? 'PHP Dasar - Minggu 1';
     <div class="wrap nav-bar">
       <a href="index.php" class="logo">PHP Dasar - Minggu 1</a>
       <nav class="nav-menu nav-always" aria-label="Navigasi PHP Dasar">
-        <a href="index.php">Daftar Latihan</a>
+        <a href="index.php" class="btn btn-primary">Daftar Latihan</a>
         <a href="kalkulator-nilai.php" class="btn btn-primary">Kalkulator Nilai</a>
       </nav>
     </div>
