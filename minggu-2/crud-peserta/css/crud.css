@@ -1,0 +1,75 @@
+/* Style tambahan khusus aplikasi CRUD Peserta (melengkapi style.css Minggu 1) */
+
+.inline-form { display: inline; margin: 0; }
+.admin-pill { font-size: 0.9rem; font-weight: 700; color: var(--muted); padding-right: 0.25rem; }
+
+.btn-sm { padding: 0.42rem 0.78rem; font-size: 0.85rem; }
+.btn-danger { background: #dc2626; color: #ffffff; }
+.btn-danger:hover { background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
+.btn-muted { background: var(--alt); color: var(--text); }
+.btn-muted:hover { background: #e2e8f0; color: var(--text); }
+
+/* Alert flash message */
+.alert { padding: 0.9rem 1.15rem; border-radius: var(--radius); font-weight: 600; font-size: 0.95rem; }
+.alert-sukses { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* Filter & Search Bar */
+.filter-bar { display: grid; grid-template-columns: 1fr; gap: 0.85rem; align-items: end; }
+.filter-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Avatar foto peserta */
+.avatar-thumb { width: 2.75rem; height: 2.75rem; border-radius: 999px; object-fit: cover; border: 1px solid var(--border); margin-inline: auto; }
+.avatar-placeholder {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+/* Status badge */
+.status-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.status-aktif { background: #dcfce7; color: #166534; }
+.status-cuti { background: #fef3c7; color: #92400e; }
+.status-selesai { background: #dbeafe; color: #1e40af; }
+
+/* Aksi tabel & pagination */
+.aksi-group { display: flex; gap: 0.4rem; justify-content: center; flex-wrap: wrap; }
+.pagination { display: flex; gap: 0.45rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+.page-link { padding: 0.45rem 0.85rem; border-radius: 0.5rem; border: 1px solid var(--border); font-weight: 600; font-size: 0.9rem; }
+.page-link:hover { border-color: var(--primary); color: var(--primary); }
+.page-link.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+/* Login & Detail */
+.login-wrap { max-width: 28rem; width: 100%; margin-inline: auto; }
+.detail-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
+.detail-foto { width: 100%; max-width: 16rem; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); }
+.detail-foto-empty {
+  width: 100%;
+  max-width: 16rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: #eff6ff;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  font-weight: 800;
+}
+.detail-list { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+.detail-item { background: var(--alt); padding: 0.85rem 1rem; border-radius: 0.5rem; }
+.detail-item small { display: block; color: var(--muted); font-size: 0.8rem; }
+.detail-item strong { font-size: 1rem; }
+
+@media (min-width: 768px) {
+  .filter-bar { grid-template-columns: 1.4fr 1fr auto; }
+  .detail-grid { grid-template-columns: 16rem 1fr; }
+  .detail-list { grid-template-columns: repeat(2, 1fr); }
+}
