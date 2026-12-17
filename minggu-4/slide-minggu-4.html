@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Minggu 4 - Afif Ananda Utama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck { flex: 1; display: flex; }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 65%, #eff6ff 100%);
+      padding: clamp(2.5rem, 6vw, 5.5rem);
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .slide.active { display: flex; }
+    .slide-cover {
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+    }
+    .slide-cover .tag { align-self: center; background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .slide-cover h1 { font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: -0.02em; }
+    .cover-author { font-size: clamp(1.25rem, 2.2vw, 1.85rem); font-weight: 700; letter-spacing: 0.08em; color: #bfdbfe; }
+    .slide-cover .lead { color: #e2e8f0; }
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; line-height: 1.12; }
+    h2 { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 800; line-height: 1.18; }
+    p.lead { font-size: clamp(1.1rem, 1.5vw, 1.35rem); color: var(--muted); max-width: 58rem; line-height: 1.65; }
+    ul { display: flex; flex-direction: column; gap: 1.05rem; padding-left: 1.4rem; max-width: 72rem; }
+    li { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.55; }
+    li strong { color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.5rem; margin-top: 0.5rem; }
+    .box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.6rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .box h3 { font-size: 1.2rem; color: var(--primary); }
+    .box p { font-size: 1.05rem; color: var(--muted); line-height: 1.6; }
+    .flow {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.25rem 1.5rem;
+      border-radius: 0.85rem;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem clamp(1.5rem, 4vw, 3.5rem);
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+    .counter { font-weight: 700; color: var(--muted); font-size: 0.95rem; }
+    .btns { display: flex; gap: 0.6rem; }
+    button {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 0.6rem;
+      background: var(--primary);
+      color: #ffffff;
+      font: 700 0.95rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    button:hover { background: rgba(29, 78, 216, 0.14); color: var(--primary); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <!-- Slide 1: Sampul -->
+    <section class="slide slide-cover active">
+      <span class="tag">Magang Udacoding Batch 15 - Divisi Web Development</span>
+      <h1>REVIEW MINGGU 4</h1>
+      <p class="cover-author">by AFIF ANANDA UTAMA</p>
+      <p class="lead">Laravel + MySQL: Migration, Seeder, Eloquent ORM, Relasi, Eager Loading, dan Admin CRUD</p>
+    </section>
+
+    <!-- Slide 2: Bagian A - Migration, Factory & Seeder -->
+    <section class="slide">
+      <span class="tag">Bagian A - Database MySQL (udacoding_academy)</span>
+      <h2>Tidak Lagi Bikin Tabel Manual, Semua Lewat Migration</h2>
+      <div class="flow">php artisan migrate:fresh --seed  ->  5 Kategori, 6 Mentor, 6 Tag, 30 Kelas, 20 Artikel (Faker id_ID)</div>
+      <ul>
+        <li><strong>6 Tabel Relasional:</strong> <code>categories</code>, <code>mentors</code>, <code>courses</code> (pakai <code>softDeletes</code>), <code>articles</code>, plus bonus <code>tags</code> &amp; tabel pivot <code>course_tag</code>.</li>
+        <li><strong>Foreign Key Aman:</strong> Kategori dihapus -> kelas ikut terhapus (<code>cascadeOnDelete</code>); Mentor dihapus -> kelas tetap aman (<code>nullOnDelete</code>).</li>
+        <li><strong>Paham Beda Perintah:</strong> <code>migrate</code> (tambah baru), <code>migrate:rollback</code> (batalkan 1 batch), dan <code>migrate:fresh</code> (reset total buat lokal).</li>
+      </ul>
+    </section>
+
+    <!-- Slide 3: Bagian B - Eloquent, Relasi & N+1 -->
+    <section class="slide">
+      <span class="tag">Bagian B - Eloquent ORM &amp; Debugbar</span>
+      <h2>Query Lebih Ringkas &amp; Bebas N+1 Query</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Model &amp; Relasi</h3>
+          <p><code>Category</code> &amp; <code>Mentor</code> punya banyak <code>Course</code> (<code>hasMany</code>/<code>belongsTo</code>), ditambah many-to-many <code>Course</code> &lt;-&gt; <code>Tag</code>. Ada Accessor format Rupiah, Scope <code>published</code> &amp; <code>filter</code>, dan Route Binding pakai <code>slug</code>.</p>
+        </div>
+        <div class="box">
+          <h3>Atasi N+1 dengan Eager Loading</h3>
+          <p>Di Laravel Debugbar terlihat jelas: tanpa <code>with()</code> bisa tembus 30+ query berulang, setelah pakai <code>with(['category', 'mentor', 'tags'])</code> langsung turun jadi beberapa query saja.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Bagian C - Admin CRUD & Soft Delete -->
+    <section class="slide">
+      <span class="tag">Bagian C - Panel /admin/courses &amp; Halaman Publik</span>
+      <h2>CRUD Katalog Kelas Lengkap + Sampah (Restore)</h2>
+      <ul>
+        <li><strong>Panel <code>/admin/courses</code>:</strong> Tabel 10 data per halaman, pencarian, filter kategori, tambah, detail, edit, dan hapus dengan konfirmasi.</li>
+        <li><strong>Validasi &amp; Slug Otomatis:</strong> Memakai Form Request terpisah (<code>StoreCourseRequest</code> &amp; <code>UpdateCourseRequest</code>), slug dibuat unik otomatis dari judul.</li>
+        <li><strong>Upload Gambar Storage:</strong> Tersimpan rapi lewat <code>php artisan storage:link</code> dan otomatis menghapus gambar lama kalau diganti.</li>
+        <li><strong>Soft Delete + Halaman Sampah:</strong> Kelas yang dihapus tidak langsung hilang — bisa dipulihkan (<em>Restore</em>) atau dihapus permanen.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 5: Kendala & Solusi -->
+    <section class="slide">
+      <span class="tag">Evaluasi - 3 Hal Tersulit</span>
+      <h2>Kendala Minggu 4 &amp; Cara Mengatasinya</h2>
+      <ul>
+        <li><strong>Masalah N+1 Query:</strong> Terlihat di Debugbar saat halaman katalog meload relasi di dalam loop -> selesai dengan <code>with()</code> dan <code>withCount()</code>.</li>
+        <li><strong>Bentrok Slug dengan Soft Delete:</strong> Data yang di-soft-delete masih menyimpan slug-nya di tabel -> diatasi dengan cek <code>withTrashed()</code> di <code>buatSlugUnik()</code>.</li>
+        <li><strong>File Upload &amp; Urutan Rute:</strong> Memasang rute <code>/admin/courses/sampah</code> di atas <code>Route::resource</code> agar tidak dianggap slug, serta menghapus file lama dengan <code>Storage::disk('public')->delete()</code>.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 6: Target Minggu 5 -->
+    <section class="slide">
+      <span class="tag">Langkah Berikutnya</span>
+      <h2>Target Minggu 5: JavaScript &amp; Interaksi Modern</h2>
+      <ul>
+        <li>Mendalami <strong>JavaScript Modern (ES6+)</strong> dan manipulasi DOM agar halaman web makin interaktif tanpa reload penuh.</li>
+        <li>Mempelajari <strong>Fetch API</strong> dan <code>async/await</code> untuk berkomunikasi dengan backend.</li>
+        <li>Menyiapkan endpoint JSON di Laravel untuk integrasi frontend-backend.</li>
+      </ul>
+      <p class="lead"><strong>Terima kasih!</strong> Lanjut ke Live Demo halaman publik, Debugbar, dan Panel Admin CRUD.</p>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <span class="counter" id="counter">Slide 1 / 6</span>
+    <div class="btns">
+      <button type="button" id="prevBtn">Sebelumnya</button>
+      <button type="button" id="nextBtn">Selanjutnya</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let index = 0;
+
+    function tampilkan(i) {
+      slides[index].classList.remove('active');
+      index = Math.max(0, Math.min(i, slides.length - 1));
+      slides[index].classList.add('active');
+      counter.textContent = `Slide ${index + 1} / ${slides.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => tampilkan(index - 1));
+    nextBtn.addEventListener('click', () => tampilkan(index + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') tampilkan(index + 1);
+      if (e.key === 'ArrowLeft') tampilkan(index - 1);
+    });
+    tampilkan(0);
+  </script>
+</body>
+</html>
