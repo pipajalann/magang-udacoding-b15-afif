@@ -45,15 +45,15 @@ class DatabaseSeeder extends Seeder
             ])
         );
 
-        // 5. 30 Kelas terhubung ke kategori, mentor, dan 1-3 tag acak
+        // 5. 30 Kelas terhubung ke kategori, mentor, dan 1-3 tag acak (tanpa membuat kategori/mentor ekstra)
         Course::factory()
             ->count(30)
-            ->make()
-            ->each(function (Course $course) use ($categories, $mentors, $tags) {
-                $course->category_id = $categories->random()->id;
-                $course->mentor_id   = $mentors->random()->id;
-                $course->save();
-
+            ->state(fn () => [
+                'category_id' => $categories->random()->id,
+                'mentor_id'   => $mentors->random()->id,
+            ])
+            ->create()
+            ->each(function (Course $course) use ($tags) {
                 $course->tags()->attach(
                     $tags->random(rand(1, 3))->pluck('id')->all()
                 );
