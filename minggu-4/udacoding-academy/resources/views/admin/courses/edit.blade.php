@@ -15,7 +15,7 @@
       @include('partials.flash')
 
       <section class="card form-card">
-        <form method="POST" action="{{ route('admin.courses.update', $course) }}" enctype="multipart/form-data" class="stack" novalidate>
+        <form method="POST" action="{{ route('admin.courses.update', $course) }}" enctype="multipart/form-data" class="stack">
           @csrf
           @method('PUT')
           @include('admin.courses._form')

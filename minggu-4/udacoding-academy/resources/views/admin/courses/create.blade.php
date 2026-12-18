@@ -15,7 +15,7 @@
       @include('partials.flash')
 
       <section class="card form-card">
-        <form method="POST" action="{{ route('admin.courses.store') }}" enctype="multipart/form-data" class="stack" novalidate>
+        <form method="POST" action="{{ route('admin.courses.store') }}" enctype="multipart/form-data" class="stack">
           @csrf
           @include('admin.courses._form')
           <button type="submit" class="btn btn-full">Simpan Kelas</button>

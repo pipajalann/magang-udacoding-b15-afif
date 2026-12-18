@@ -10,6 +10,8 @@
     name="judul"
     value="{{ old('judul', $course->judul ?? '') }}"
     placeholder="Contoh: Bootcamp Laravel 13 Fullstack"
+    minlength="4"
+    required
     class="@error('judul') input-error @enderror"
   />
   @error('judul')<p class="field-error">{{ $message }}</p>@enderror
@@ -18,7 +20,7 @@
 <div class="grid-2">
   <div class="field">
     <label for="category_id">Kategori *</label>
-    <select id="category_id" name="category_id" class="@error('category_id') input-error @enderror">
+    <select id="category_id" name="category_id" required class="@error('category_id') input-error @enderror">
       <option value="">-- Pilih kategori --</option>
       @foreach ($categories as $cat)
         <option value="{{ $cat->id }}" {{ (int) old('category_id', $course->category_id ?? 0) === $cat->id ? 'selected' : '' }}>
@@ -51,6 +53,7 @@
       id="harga"
       name="harga"
       min="0"
+      required
       value="{{ old('harga', $course->harga ?? 0) }}"
       class="@error('harga') input-error @enderror"
     />
@@ -59,7 +62,7 @@
 
   <div class="field">
     <label for="level">Level *</label>
-    <select id="level" name="level" class="@error('level') input-error @enderror">
+    <select id="level" name="level" required class="@error('level') input-error @enderror">
       @foreach (['Pemula', 'Menengah', 'Mahir'] as $lvl)
         <option value="{{ $lvl }}" {{ old('level', $course->level ?? 'Pemula') === $lvl ? 'selected' : '' }}>
           {{ $lvl }}
@@ -76,6 +79,8 @@
     id="deskripsi"
     name="deskripsi"
     rows="5"
+    minlength="10"
+    required
     placeholder="Jelaskan materi dan proyek yang akan dipelajari peserta..."
     class="@error('deskripsi') input-error @enderror"
   >{{ old('deskripsi', $course->deskripsi ?? '') }}</textarea>
