@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Minggu 5 - Afif Ananda Utama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck { flex: 1; display: flex; }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 65%, #eff6ff 100%);
+      padding: clamp(2.5rem, 6vw, 5.5rem);
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .slide.active { display: flex; }
+    .slide-cover {
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+    }
+    .slide-cover .tag { align-self: center; background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .slide-cover h1 { font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: -0.02em; }
+    .cover-author { font-size: clamp(1.25rem, 2.2vw, 1.85rem); font-weight: 700; letter-spacing: 0.08em; color: #bfdbfe; }
+    .slide-cover .lead { color: #e2e8f0; }
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; line-height: 1.12; }
+    h2 { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 800; line-height: 1.18; }
+    p.lead { font-size: clamp(1.1rem, 1.5vw, 1.35rem); color: var(--muted); max-width: 58rem; line-height: 1.65; }
+    ul { display: flex; flex-direction: column; gap: 1.05rem; padding-left: 1.4rem; max-width: 72rem; }
+    li { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.55; }
+    li strong { color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.5rem; margin-top: 0.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.4rem; margin-top: 0.5rem; }
+    .box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.6rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .box h3 { font-size: 1.2rem; color: var(--primary); }
+    .box p { font-size: 1.02rem; color: var(--muted); line-height: 1.6; }
+    .flow {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.25rem 1.5rem;
+      border-radius: 0.85rem;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem clamp(1.5rem, 4vw, 3.5rem);
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+    .counter { font-weight: 700; color: var(--muted); font-size: 0.95rem; }
+    .btns { display: flex; gap: 0.6rem; }
+    button {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 0.6rem;
+      background: var(--primary);
+      color: #ffffff;
+      font: 700 0.95rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    button:hover { background: rgba(29, 78, 216, 0.14); color: var(--primary); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <!-- Slide 1: Sampul -->
+    <section class="slide slide-cover active">
+      <span class="tag">Magang Udacoding Batch 15 - Divisi Web Development</span>
+      <h1>REVIEW MINGGU 5</h1>
+      <p class="cover-author">by AFIF ANANDA UTAMA</p>
+      <p class="lead">
+        Mengamankan Website Udacoding Academy: Autentikasi, Hak Akses 3 Peran, dan Panel Admin, Mentor &amp; Peserta.
+      </p>
+    </section>
+
+    <!-- Slide 2: Gambaran Besar -->
+    <section class="slide">
+      <span class="tag">Gambaran Besar</span>
+      <h2>Dari Web Terbuka Jadi Web yang Aman &amp; Berperan</h2>
+      <p class="lead">
+        Di Minggu 4 kemarin, siapa saja masih bisa langsung masuk ke halaman admin. Di Minggu 5 ini,
+        website kita pasang pintu masuk, satpam ruangan, dan panel khusus untuk 3 peran berbeda.
+      </p>
+      <div class="flow">
+        Pengunjung -> Login (Cek Password &amp; Batas Percobaan) -> Cek Role di Middleware -> Cek Kepemilikan di Policy -> Tampil Panel Sesuai Peran
+      </div>
+    </section>
+
+    <!-- Slide 3: Bagian A - Autentikasi -->
+    <section class="slide">
+      <span class="tag">Bagian A - Autentikasi</span>
+      <h2>Pintu Masuk Akun &amp; Keamanan Dasar</h2>
+      <ul>
+        <li><strong>Fitur Akun Lengkap:</strong> Register, Login, Logout, Lupa Password, Verifikasi Email, Edit Profil, dan Ganti Password.</li>
+        <li><strong>Password Tidak Pernah Polos:</strong> Semua password diacak satu arah pakai <strong>Bcrypt</strong> (<code>Hash::make</code>) sebelum masuk database.</li>
+        <li><strong>Sesi Login &amp; Anti-CSRF:</strong> Status login dijaga lewat cookie sesi terenkripsi, dan setiap form dilindungi token CSRF agar tidak bisa dipalsukan situs luar.</li>
+        <li><strong>Rate Limiting Login:</strong> Salah password 5 kali berturut-turut otomatis ditahan 1 menit dengan pesan tunggu yang jelas.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 4: Bagian B - Otorisasi -->
+    <section class="slide">
+      <span class="tag">Bagian B - Otorisasi</span>
+      <h2>Aturan Siapa Boleh Buka dan Ubah Apa</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>1. Middleware Role (Satpam Pintu)</h3>
+          <p>
+            Melindungi rute <code>/admin</code>, <code>/mentor</code>, dan <code>/kelas-saya</code>.
+            Kalau peserta coba buka <code>/admin</code>, langsung ditolak ke halaman <strong>403 Kustom</strong>.
+          </p>
+        </div>
+        <div class="box">
+          <h3>2. Policy &amp; Gate (Cek Pemilik Data)</h3>
+          <p>
+            Mentor cuma boleh mengedit kelas dan artikel miliknya sendiri. Di tampilan Blade,
+            tombol yang tidak berhak otomatis disembunyikan memakai <code>@can</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Bagian C - Fitur 3 Panel -->
+    <section class="slide">
+      <span class="tag">Bagian C - Fitur Panel</span>
+      <h2>Tiga Panel Kerja Berbeda dalam Satu Website</h2>
+      <div class="grid-3">
+        <div class="box">
+          <h3>Panel Admin</h3>
+          <p>
+            Dashboard ringkasan jumlah kelas, mentor, peserta, artikel, pendaftaran terbaru,
+            kelola user (ubah role &amp; nonaktifkan akun), serta CRUD semua kelas.
+          </p>
+        </div>
+        <div class="box">
+          <h3>Panel Mentor</h3>
+          <p>
+            CRUD artikel miliknya sendiri lengkap dengan upload gambar sampul (validasi format &amp; maks 2 MB, nama file diacak) dan edit kelas miliknya.
+          </p>
+        </div>
+        <div class="box">
+          <h3>Panel Peserta</h3>
+          <p>
+            Bisa mendaftar ke kelas lewat tabel <code>enrollments</code> di halaman detail kelas,
+            lalu memantau daftar kelas yang diikuti di menu <strong>Kelas Saya</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Kendala & Target Minggu 6 -->
+    <section class="slide">
+      <span class="tag">Evaluasi &amp; Rencana</span>
+      <h2>Kendala Utama, Solusi &amp; Target Minggu 6</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>3 Kendala yang Berhasil Diselesaikan</h3>
+          <p>
+            1. Memisahkan peran Middleware, Policy, dan Gate agar pengecekan tidak tumpang tindih.<br /><br />
+            2. Menghubungkan akun login Mentor (<code>users</code>) ke data pengajar (<code>mentors</code>) lewat <code>mentor_id</code>.<br /><br />
+            3. Mengeluarkan paksa akun yang dinonaktifkan admin serta membatasi login salah berulang.
+          </p>
+        </div>
+        <div class="box">
+          <h3>Target Belajar Minggu 6</h3>
+          <p>
+            1. Masuk ke JavaScript modern (ES6+) dan interaksi DOM di browser.<br /><br />
+            2. Mempelajari pertukaran data JSON dengan Fetch API &amp; REST API Laravel.<br /><br />
+            3. Siap demo langsung 3 akun berbeda (Admin, Mentor, Peserta) sekarang!
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <span class="counter" id="counter">Slide 1 / 6</span>
+    <div class="btns">
+      <button type="button" id="prevBtn">Sebelumnya</button>
+      <button type="button" id="nextBtn">Selanjutnya</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let index = 0;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      counter.textContent = 'Slide ' + (index + 1) + ' / ' + slides.length;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => { if (index > 0) { index--; render(); } });
+    nextBtn.addEventListener('click', () => { if (index < slides.length - 1) { index++; render(); } });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { if (index < slides.length - 1) { index++; render(); } }
+      if (e.key === 'ArrowLeft') { if (index > 0) { index--; render(); } }
+    });
+    render();
+  </script>
+</body>
+</html>
