@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Minggu 6 (SIPINJAM) - Afif Ananda Utama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --danger: #dc2626;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck { flex: 1; display: flex; }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 65%, #eff6ff 100%);
+      padding: clamp(2.5rem, 6vw, 5.5rem);
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.4rem;
+    }
+    .slide.active { display: flex; }
+    .slide-cover {
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+    }
+    .slide-cover .tag { align-self: center; background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .slide-cover h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); letter-spacing: -0.02em; }
+    .cover-author { font-size: clamp(1.2rem, 2vw, 1.75rem); font-weight: 700; letter-spacing: 0.08em; color: #bfdbfe; }
+    .slide-cover .lead { color: #e2e8f0; }
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.15; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); font-weight: 800; }
+    .lead { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--muted); max-width: 56rem; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.15rem; }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.16);
+    }
+    .card h3 { color: var(--primary); font-size: 1.1rem; }
+    .card p, .card li { color: var(--muted); font-size: 0.96rem; line-height: 1.55; }
+    .card ul { padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .pill-red { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; background: #fee2e2; color: var(--danger); font-weight: 700; font-size: 0.85rem; }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 2rem;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .btns { display: flex; gap: 0.5rem; }
+    button {
+      padding: 0.5rem 1rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font: 700 0.88rem inherit;
+      cursor: pointer;
+    }
+    button:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide slide-cover active">
+      <span class="tag">Magang Udacoding Batch 15 &middot; Review Minggu 6</span>
+      <h1>SIPINJAM</h1>
+      <p class="cover-author">AFIF ANANDA UTAMA</p>
+      <p class="lead">Sistem Peminjaman Barang &amp; Inventaris Kantor Udacoding berbasis Laravel 13 dengan Transaksi Stok Atomik, Deteksi Terlambat Otomatis, serta Ekspor PDF &amp; Excel.</p>
+    </section>
+
+    <section class="slide">
+      <span class="tag">Bagian A &middot; Perencanaan &amp; Arsitektur</span>
+      <h2>5 Tabel Inti &amp; 2 Peran Pengguna</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>ERD 5 Tabel</h3>
+          <ul>
+            <li><strong>users</strong> (role: admin / peminjam, divisi)</li>
+            <li><strong>categories</strong> (kategori inventaris + slug)</li>
+            <li><strong>items</strong> (kode otomatis <code>INV-0001</code>, kondisi, stok, foto)</li>
+            <li><strong>loans</strong> (tanggal pinjam, rencana kembali, kembali, status)</li>
+            <li><strong>loan_items</strong> (detail multi-barang, jumlah, kondisi kembali)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Admin Inventaris</h3>
+          <ul>
+            <li>Dashboard statistik + Top 5 barang sering dipinjam</li>
+            <li>CRUD kategori &amp; barang (foto + filter)</li>
+            <li>Setujui, tolak, dan catat pengembalian</li>
+            <li>Laporan filter tanggal + Ekspor PDF &amp; Excel</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Staf / Peminjam</h3>
+          <ul>
+            <li>Katalog inventaris &amp; stok real-time</li>
+            <li>Ajukan peminjaman banyak barang sekaligus</li>
+            <li>Pantau status pengajuan &amp; riwayat</li>
+            <li>Peringatan merah jika melewati jatuh tempo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="tag">Bagian B &middot; Fitur Inti &amp; Keamanan</span>
+      <h2>Transaksi Stok, Validasi &amp; Deteksi Terlambat</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>DB::transaction + lockForUpdate</h3>
+          <p>Saat admin menyetujui, stok berkurang secara atomik. Saat pengembalian dicatat, kondisi tiap barang disimpan dan stok bertambah kembali. Jika stok kurang, seluruh transaksi otomatis <em>rollback</em>.</p>
+        </div>
+        <div class="card">
+          <h3>Status Terlambat Otomatis</h3>
+          <p>Peminjaman aktif yang melewati <code>planned_return_date</code> otomatis menampilkan <span class="pill-red">Terlambat (+N hari)</span> di Dashboard, Daftar Peminjaman, Riwayat, PDF, dan Excel.</p>
+        </div>
+        <div class="card">
+          <h3>Validasi Proteksi Data</h3>
+          <ul>
+            <li>Tidak bisa meminjam melebihi stok (termasuk baris duplikat).</li>
+            <li>Tidak bisa menghapus barang yang sedang dipinjam.</li>
+            <li>Rate limit login (5x/menit) &amp; halaman 403 kustom.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="tag">Bagian B &amp; C &middot; Laporan &amp; Pengujian</span>
+      <h2>Ekspor PDF, Excel &amp; Automated Testing</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Laporan Terfilter</h3>
+          <p>Filter berdasarkan rentang <strong>tanggal pinjam</strong> dan <strong>status</strong> (termasuk filter khusus <em>Terlambat</em>). Hasil filter langsung dipakai saat unduh dokumen.</p>
+        </div>
+        <div class="card">
+          <h3>PDF &amp; Excel</h3>
+          <ul>
+            <li><strong>PDF:</strong> <code>barryvdh/laravel-dompdf</code> (A4 landscape + badge status).</li>
+            <li><strong>Excel:</strong> <code>maatwebsite/excel</code> v4 (<code>.xlsx</code> auto-size + styled header).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Kualitas Teruji</h3>
+          <p><strong>8 Feature Tests (43 assertions)</strong> lulus semua: RBAC, kode otomatis, validasi stok, transaksi approve/return, proteksi hapus, status terlambat, dan biner PDF/Excel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="tag">Refleksi &amp; Rencana</span>
+      <h2>3 Hal Tersulit &amp; Target Minggu 7</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>3 Kendala &amp; Solusi</h3>
+          <ul>
+            <li><strong>Konsistensi stok:</strong> Pakai <code>DB::transaction</code> + <code>lockForUpdate()</code> &amp; gabung duplikat item di form.</li>
+            <li><strong>Status terlambat real-time:</strong> Hitung dinamis via Eloquent Accessor &amp; Scope tanpa cron manual.</li>
+            <li><strong>Laravel 13 + PHP 8.5 Excel:</strong> Pakai <code>maatwebsite/excel:^4.0</code> dengan strict typing PHP 8.5.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Target Minggu 7 (JavaScript)</h3>
+          <ul>
+            <li>JavaScript Modern (ES6+): arrow function, destructuring, array methods.</li>
+            <li>DOM manipulation &amp; event handling interaktif tanpa reload.</li>
+            <li>Fetch API &amp; <code>async</code>/<code>await</code> untuk integrasi data JSON.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <span id="counter">Slide 1 / 5</span>
+    <div class="btns">
+      <button type="button" id="prev">&larr; Sebelumnya</button>
+      <button type="button" id="next">Berikutnya &rarr;</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    let idx = 0;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `Slide ${idx + 1} / ${slides.length}`;
+    }
+
+    document.getElementById('prev').addEventListener('click', () => { idx = Math.max(0, idx - 1); render(); });
+    document.getElementById('next').addEventListener('click', () => { idx = Math.min(slides.length - 1, idx + 1); render(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { idx = Math.min(slides.length - 1, idx + 1); render(); }
+      if (e.key === 'ArrowLeft') { idx = Math.max(0, idx - 1); render(); }
+    });
+  </script>
+</body>
+</html>
